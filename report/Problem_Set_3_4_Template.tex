@@ -43,11 +43,12 @@
 % --- Table notes -----------------------------------------------------------
 \newcommand{\tablenotes}[1]{\par\vspace{4pt}{\footnotesize\textit{Notes:} #1\par}}
 
-\title{Replication of [Author(s) (Year)]:\\{} [Title of the Paper]}
-\author{[Your Name 1], [Your Name 2], [Your Name 3], [Your Name 4]}
+\title{Replication of Debaere (2014):\\{} The Global Economics of Water: Is Water a Source of Comparative Advantage?}
+\author{[Your Name 1], [Your Name 2], Pavol Liščinský (26-746-545)}
 
 \begin{document}
 \maketitle
+\noindent\textbf{Replication package:} \url{https://github.com/nikdyviac/water-replication}.
 
 \instr{The grey italic passages provide you with some short instructions. Please delete these passages before you submit by setting \texttt{\textbackslash showinstrfalse} in the preamble. \textbf{The report should be 5 to 7 pages long.} This includes tables and figures but excludes any references and Appendix A. \textbf{Appendix A} tries to guide you through some of the replication exercises. It \textbf{has to be filled in and submitted together with the report}. Appendix~B is only meant as a help for you, and you can delete it before submitting.}
 
@@ -79,7 +80,22 @@
 % \begin{equation}\label{eq:main}
 %   Y_{it} = \alpha_i + \lambda_t + \beta X_{it} + \gamma' W_{it} + \varepsilon_{it}
 % \end{equation}
-
+\begin{equation}\label{eq:main}
+  \ln x_{ic} = \alpha_i + \alpha_c
+    + \beta_W \,\bigl(w_i \cdot \ln W_c\bigr)
+    + \beta_K \,\bigl(k_i \cdot K_c\bigr)
+    + \beta_S \,\bigl(s_i \cdot S_c\bigr)
+    + \beta_L \,\bigl(l_i \cdot \ln L_c\bigr)
+    + \varepsilon_{ic}
+\end{equation}
+where $x_{ic}$ are the exports of country $c$ in industry $i$,
+$\alpha_i$ and $\alpha_c$ are industry and country fixed effects,
+$w_i$, $k_i$, $s_i$ and $l_i$ are the water, capital, skill and land
+intensity of industry $i$ (measured with US data), and
+$W_c$, $K_c$, $S_c$ and $L_c$ are the corresponding endowments of country $c$
+(renewable water per capita, capital per worker, skilled labor, arable land per capita).
+All variables are standardized, and standard errors are
+clustered by country and by industry.
 % ===========================================================================
 \section{Main Result}
 % ===========================================================================
@@ -95,7 +111,7 @@
   \caption{[Title]}
   \label{tab:main}
   % Replace the placeholder with your table, e.g. \input{tables/main.tex}
-  [Insert table here]
+  \input{../output/tables/table2_col2.tex}
 
   \tablenotes{[What is estimated and on which sample; what each column shows;
   how standard errors are computed, e.g.\ clustered at the \dots\ level, in
@@ -108,7 +124,7 @@
   \label{fig:main}
   % Replace the placeholder with your figure, e.g.
   % \includegraphics[width=0.85\textwidth]{figures/figure1.pdf}
-  [Insert figure here]
+  \includegraphics[width=0.85\textwidth]{../output/figures/figure1.pdf}
 
   \tablenotes{[Which figure of the paper is replicated and what is plotted.]}
 \end{figure}
@@ -171,8 +187,8 @@
 \begin{thebibliography}{0}
 % ===========================================================================
 % You can also use a differnt bibliography (e.g., the biblatex package). Importantly, list every literature and data you use. Use one citation style consistently. Example:
-\bibitem{paper} [Author, A., \& Author, B. (Year). Title of the article.
-\textit{Journal} Volume(Issue), pages.]
+\bibitem{paper} Debaere, P. (2014). The Global Economics of Water: Is Water a Source of Comparative Advantage?.
+\textit{AEJ: Applied Economics } 6(2), 32-48.
 \end{thebibliography}
 
 % ===========================================================================
@@ -191,18 +207,18 @@
 \toprule
 Field & Your entry \\
 \midrule
-Paper & [Author(s) (year), ``Title,'' \textit{Journal}, volume(issue), pages. DOI] \\
-Replication package & [Link to the replication package on, e.g., Zenodo, Harvard Dataverse] \\
-Additional data sources & [Link and access date to any additional data sources] \\
-Outcome ($Y$) & \\
-Treatment or variable of interest ($X$) & \\
-Unit of observation & [e.g.\ worker, firm, county-year] \\
-Setting and period & [country or market, sample years] \\
-Comparison & [who is compared with whom] \\
-Main method & [OLS / panel methods / IV-2SLS / combination] \\
-Result replicated & [e.g.\ Table 2, column 3; Figures 1 and 3] \\
-Software and version & [e.g.\ R 4.4, Stata 18, Python 3.12] \\
-Code & [Repository link or name of the code folder] \\
+Paper & Debaere, P. (2014), ``The Global Economics of Water: Is Water a Source of Comparative Advantage?'' \textit{AEJ: Applied Economics}, 6(2), 32-48. DOI 10.1257/app.6.2.32 \\
+Replication package & openICPSR project 113890, \url{https://www.openicpsr.org/openicpsr/project/113890/version/V1/view} \\
+Additional data sources & None so far \\
+Outcome ($Y$) & Log of exports of country $c$ in industry $i$ \\
+Treatment or variable of interest ($X$) & Water abundance of the country $\times$ water intensity of the industry\\
+Unit of observation & Country $\times$ industry (cross-section)  \\
+Setting and period & 68 countries, 198 industries; single cross-section \\
+Comparison & Water-abundant vs.\ water-scarce countries, within the same country (across industries) and within the same industry (across countries), via fixed effects \\
+Main method & OLS with country and industry fixed effects, two-way clustered standard errors \\
+Result replicated & Table 2, column 2 \\
+Software and version & R 4.5.2 \\
+Code &  \url{https://github.com/nikdyviac/water-replication} \\
 \bottomrule
 \end{tabularx}}
 
@@ -216,16 +232,17 @@ Code & [Repository link or name of the code folder] \\
 \toprule
 Role & Name in paper & Name in dataset & Definition and unit \\
 \midrule
-Outcome ($Y$) & & & \\
-Variable of interest ($X$) & & & \\
-Instrument ($Z$), if IV & & & \\
-Main controls ($W$) & & & \\
+Outcome ($Y$) & Log of exports per country and industry & \texttt{lnxci} & Log of exports of country $c$ in industry $i$ to the rest of the world (Feenstra 2000, BEA 1997 IO industries) \\
+Variable of interest ($X$) & Water interaction, direct and indirect, blue & \texttt{lnWiXwj\_dind} & Log renewable freshwater per capita (Gleick 2009) $\times$ US water intensity of the industry, direct and indirect use, blue water. Intensity = cost of water / (value added + cost of water), from BHV (2010). \\
+Instrument ($Z$), if IV & --- & --- & Not applicable (OLS) \\
+Main controls ($W$) & Capital interaction & \texttt{capital\_atkap} & Industry capital intensity $\times$ country capital per worker (Nunn 2007; Antweiler and Trefler 2002) \\
+ & Skilled labor interaction & \texttt{skill\_athk} & Industry skill intensity $\times$ country human capital (Nunn 2007; Antweiler and Trefler 2002) \\
+ & Land interaction & \texttt{lnLAiXlaj} & Log arable land per capita, 1997 (World Bank) $\times$ industry land intensity (GTAP) \\
 \bottomrule
 \end{tabularx}}
 
 \medskip\noindent
-Sample: [N] observations, [number] units, [number] periods.
-
+Sample: 11,465 observations, 68 countries, 198 industries, 1 period (cross-section). The paper's text reports 196 industries.
 \subsection{Reconciling differences}
 
 Importantly, here you do not have to check everything. In the main text, please explain where you believe the difference between your results is coming from based on the suggestions.

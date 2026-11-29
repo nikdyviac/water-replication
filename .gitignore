@@ -2,3 +2,11 @@
 .Rhistory
 .RData
 data/processed/
+report/*.aux
+report/*.log
+report/*.out
+report/*.synctex.gz
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.pdf
